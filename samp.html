@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Intern Salary Calculator</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background: linear-gradient(to right,#4facfe,#00f2fe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    width:350px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+label{
+    font-weight:bold;
+}
+
+input,select{
+    width:100%;
+    padding:8px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#4facfe;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2f80ed;
+}
+
+.result{
+    margin-top:20px;
+    padding:15px;
+    background:#f3f7ff;
+    border-radius:6px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Intern Salary Calculator</h2>
+
+<label>Intern Name</label>
+<input type="text" id="name">
+
+<label>Select Month</label>
+<select id="month">
+<option value="1">January</option>
+<option value="2">February</option>
+<option value="3">March</option>
+<option value="4">April</option>
+<option value="5">May</option>
+<option value="6">June</option>
+<option value="7">July</option>
+<option value="8">August</option>
+<option value="9">September</option>
+<option value="10">October</option>
+<option value="11">November</option>
+<option value="12">December</option>
+</select>
+
+<label>Year</label>
+<input type="number" id="year" value="2026">
+
+<label>Leave Days</label>
+<input type="number" id="leaves">
+
+<button onclick="calculateSalary()">Calculate Salary</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+function calculateSalary(){
+
+let name=document.getElementById("name").value
+let month=document.getElementById("month").value
+let year=document.getElementById("year").value
+let leaves=document.getElementById("leaves").value
+
+let salary=10000
+
+let daysInMonth=new Date(year,month,0).getDate()
+
+let perDaySalary=salary/daysInMonth
+
+let finalSalary=salary-(leaves*perDaySalary)
+
+document.getElementById("result").innerHTML=
+"<b>Intern:</b> "+name+
+"<br><b>Days in Month:</b> "+daysInMonth+
+"<br><b>Leave Days:</b> "+leaves+
+"<br><b>Per Day Salary:</b> ₹"+perDaySalary.toFixed(2)+
+"<br><b>Final Salary:</b> ₹"+finalSalary.toFixed(2)
+
+}
+
+</script>
+
+</body>
+</html>
